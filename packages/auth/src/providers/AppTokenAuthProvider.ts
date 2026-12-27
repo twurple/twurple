@@ -26,8 +26,11 @@ export class AppTokenAuthProvider implements AuthProvider {
 	 *
 	 * @param clientId The client ID of your application.
 	 * @param clientSecret The client secret of your application.
-	 * @param impliedScopes The scopes that are implied for your application,
-	 * for example an extension that is allowed to access subscriptions.
+	 * @param impliedScopes The [OAuth scopes](https://dev.twitch.tv/docs/authentication/scopes/) to treat as implied for your application's app access token,
+	 * for example an extension configured in the Twitch Developer Console to access subscriptions.
+	 *
+	 * App access tokens have no OAuth scopes attached, and setting this parameter does **not** grant permissions to your token
+	 * or represent separate EventSub user grants; it only informs Twurple's local scope checks.
 	 */
 	constructor(clientId: string, clientSecret: string, impliedScopes: string[] = []) {
 		this._clientId = clientId;

@@ -51,7 +51,12 @@ export interface RefreshingAuthProviderConfig {
 	redirectUri?: string;
 
 	/**
-	 * The scopes to be implied by the provider's app access token.
+	 * The [OAuth scopes](https://dev.twitch.tv/docs/authentication/scopes/) to treat as implied for the provider's app access token.
+	 *
+	 * App access tokens have no OAuth scopes attached, and setting this option does **not** grant permissions to your app token or any user token,
+	 * nor is it meant for separate EventSub user grants.
+	 * Only set this for local scope checks in special cases where Twitch has already granted your application implicit access to those scopes for app tokens
+	 * (for example, a Twitch Extension configured in the Twitch Developer Console to access subscriptions).
 	 */
 	appImpliedScopes?: string[];
 }
