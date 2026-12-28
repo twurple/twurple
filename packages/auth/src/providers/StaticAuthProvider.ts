@@ -25,11 +25,13 @@ export class StaticAuthProvider implements AuthProvider {
 	 * @param accessToken The access token to provide.
 	 *
 	 * You need to obtain one using one of the [Twitch OAuth flows](https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/).
-	 * @param scopes The scopes the supplied token has.
+	 * @param scopes The [OAuth scopes](https://dev.twitch.tv/docs/authentication/scopes/) the supplied user access token is authorized for.
 	 *
-	 * If this argument is given, the scopes need to be correct, or weird things might happen. If it's not (i.e. it's `undefined`), we fetch the correct scopes for you.
+	 * Passing scopes here only informs Twurple's internal scope checks, does not grant permissions to the token, and does not necessarily avoid token validation.
+	 * If this argument is given, it must match the scopes actually authorized on the token, or Twurple may reject valid calls locally or send requests that Twitch rejects.
+	 * If it's omitted (i.e. `undefined`), Twurple discovers the token's authorized scopes lazily when the token is first used via the [token validation endpoint](https://dev.twitch.tv/docs/authentication/validate-tokens/) and stores them for scope checks.
 	 *
-	 * If you can't exactly say which scopes your token has, don't use this parameter/set it to `undefined`.
+	 * If you can't say for sure which scopes your token has, omit this parameter or set it to `undefined`.
 	 */
 	constructor(clientId: string, accessToken: string | AccessToken, scopes?: string[]) {
 		this._clientId = clientId || '';
